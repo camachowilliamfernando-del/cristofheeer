@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🏠 ¡Mis Quehaceres! - Aprendo a Ayudar</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&family=Nunito:wght@700;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ===== PANTALLA DE BIENVENIDA ===== -->
+  <div id="welcome-screen" class="screen active">
+    <div class="welcome-cloud cloud1">☁️</div>
+    <div class="welcome-cloud cloud2">☁️</div>
+    <div class="welcome-cloud cloud3">☁️</div>
+
+    <div class="welcome-hero">
+      <div class="hero-house">🏠</div>
+      <h1 class="main-title">¡Mis Quehaceres!</h1>
+      <p class="subtitle">Aprendo a ayudar en casa 🌟</p>
+
+      <!-- Selección de personaje -->
+      <div class="guide-select">
+        <h3>🎭 Elige tu amigo guía:</h3>
+        <div class="guide-chars">
+          <button class="guide-char-btn selected" onclick="selectGuide('pikachu')" id="btn-pikachu">
+            <span class="gc-emoji">⚡</span><span class="gc-name">Pikachu</span>
+          </button>
+          <button class="guide-char-btn" onclick="selectGuide('doraemon')" id="btn-doraemon">
+            <span class="gc-emoji">🔵</span><span class="gc-name">Doraemon</span>
+          </button>
+          <button class="guide-char-btn" onclick="selectGuide('dino')" id="btn-dino">
+            <span class="gc-emoji">🦕</span><span class="gc-name">Dino</span>
+          </button>
+          <button class="guide-char-btn" onclick="selectGuide('unicorn')" id="btn-unicorn">
+            <span class="gc-emoji">🦄</span><span class="gc-name">Unicornio</span>
+          </button>
+          <button class="guide-char-btn" onclick="selectGuide('robot')" id="btn-robot">
+            <span class="gc-emoji">🤖</span><span class="gc-name">Robot</span>
+          </button>
+        </div>
+
+        <!-- Preview animado del personaje elegido -->
+        <div class="guide-preview">
+          <div class="preview-emoji" id="preview-emoji">⚡</div>
+          <div class="preview-speech">
+            <div class="preview-bubble" id="preview-bubble">
+              ¡Hola! ¡Soy Pikachu y seré tu guía! ¡Juntos aprenderemos a ayudar en casa!
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Selector de música -->
+      <div class="music-selector">
+        <h4>🎵 Música de fondo:</h4>
+        <button class="music-btn active" id="music-off"       onclick="setMusic('off')">🔇 Sin música</button>
+        <button class="music-btn"        id="music-happy"     onclick="setMusic('happy')">🎶 Alegre</button>
+        <button class="music-btn"        id="music-calm"      onclick="setMusic('calm')">🎵 Suave</button>
+        <button class="music-btn"        id="music-adventure" onclick="setMusic('adventure')">🎸 Aventura</button>
+      </div>
+
+      <button class="big-btn start-btn" onclick="startApp()">
+        <span>¡Empezar! 🎉</span>
+      </button>
+    </div>
+
+    <div class="stars-bg">
+      <span class="star s1">⭐</span>
+      <span class="star s2">🌟</span>
+      <span class="star s3">✨</span>
+      <span class="star s4">⭐</span>
+      <span class="star s5">🌟</span>
+    </div>
+  </div>
+
+  <!-- ===== PANTALLA PRINCIPAL ===== -->
+  <div id="main-screen" class="screen">
+
+    <header class="top-bar">
+      <button class="back-btn" onclick="goHome()">🏠</button>
+      <div class="score-box">
+        <span>⭐</span><span id="star-count">0</span>
+        <span class="sep">|</span>
+        <span class="nota-lbl">Nota:</span>
+        <span id="score-10-display">0/10</span>
+      </div>
+      <button class="sound-btn" onclick="toggleSound()" id="sound-toggle">🔊</button>
+    </header>
+
+    <!-- Layout con personaje a la derecha -->
+    <div class="page-with-guide">
+
+      <div class="page-content">
+
+        <section class="chores-section">
+          <h2 class="section-title">🌈 Elige un Quehacer</h2>
+          <div class="chores-grid">
+            <div class="chore-card" onclick="openChore('tender')"><div class="chore-emoji">🛏️</div><div class="chore-name">Tender la Cama</div><div class="chore-stars">⭐⭐⭐</div></div>
+            <div class="chore-card" onclick="openChore('recoger')"><div class="chore-emoji">🧸</div><div class="chore-name">Recoger Juguetes</div><div class="chore-stars">⭐⭐</div></div>
+            <div class="chore-card" onclick="openChore('regar')"><div class="chore-emoji">🌱</div><div class="chore-name">Regar las Plantas</div><div class="chore-stars">⭐⭐</div></div>
+            <div class="chore-card" onclick="openChore('poner')"><div class="chore-emoji">🍽️</div><div class="chore-name">Poner la Mesa</div><div class="chore-stars">⭐⭐⭐</div></div>
+            <div class="chore-card" onclick="openChore('basura')"><div class="chore-emoji">🗑️</div><div class="chore-name">Botar la Basura</div><div class="chore-stars">⭐⭐</div></div>
+            <div class="chore-card" onclick="openChore('lavar')"><div class="chore-emoji">🧼</div><div class="chore-name">Lavar las Manos</div><div class="chore-stars">⭐</div></div>
+            <div class="chore-card" onclick="openChore('doblar')"><div class="chore-emoji">👕</div><div class="chore-name">Doblar la Ropa</div><div class="chore-stars">⭐⭐</div></div>
+            <div class="chore-card" onclick="openChore('barrer')"><div class="chore-emoji">🧹</div><div class="chore-name">Barrer el Piso</div><div class="chore-stars">⭐⭐⭐</div></div>
+            <div class="chore-card" onclick="openChore('alimentar')"><div class="chore-emoji">🐾</div><div class="chore-name">Dar de Comer a la Mascota</div><div class="chore-stars">⭐⭐</div></div>
+            <div class="chore-card" onclick="openChore('guardar')"><div class="chore-emoji">📚</div><div class="chore-name">Guardar los Libros</div><div class="chore-stars">⭐⭐</div></div>
+          </div>
+        </section>
+
+        <section class="importance-section">
+          <div class="importance-card" onclick="speakImportance()">
+            <div class="importance-icon">💪</div>
+            <h3>¿Por qué ayudar en casa?</h3>
+            <p>Cuando ayudo en casa, ¡me vuelvo un súper héroe! 🦸</p>
+            <span class="tap-hint">👆 Tócame para escuchar</span>
+          </div>
+        </section>
+
+        <section class="score-panel">
+          <div class="score-panel-inner">
+            <h3>📊 Mi Puntuación (sobre 10)</h3>
+            <div class="score-bars" id="score-bars"></div>
+          </div>
+        </section>
+
+        <section class="progress-section">
+          <h3>🏆 Mi Progreso</h3>
+          <div class="progress-bar-container">
+            <div class="progress-bar" id="progress-bar"></div>
+          </div>
+          <div class="badges-row" id="badges-row"></div>
+        </section>
+
+      </div><!-- /page-content -->
+
+      <!-- PERSONAJE GUÍA LATERAL -->
+      <div class="guide-panel" id="guide-panel">
+        <div class="gp-bubble hidden" id="gp-bubble"></div>
+        <div class="gp-body" id="gp-body" onclick="guideSpeak()">
+          <div class="gp-emoji" id="gp-emoji">⚡</div>
+          <div class="gp-name"  id="gp-name">Pikachu</div>
+          <div class="gp-hint">👆 ¡Tócame!</div>
+        </div>
+      </div>
+
+    </div><!-- /page-with-guide -->
+  </div>
+
+  <!-- ===== PANTALLA DE QUEHACER ===== -->
+  <div id="chore-screen" class="screen">
+
+    <header class="top-bar">
+      <button class="back-btn" onclick="backToMain()">← Volver</button>
+      <div id="chore-header-title" class="chore-title-header"></div>
+      <div class="score-box">⭐ <span id="star-count2">0</span></div>
+    </header>
+
+    <div class="page-with-guide">
+      <div class="page-content">
+        <div class="chore-detail">
+          <div class="chore-big-emoji" id="chore-big-emoji"></div>
+          <h2 id="chore-detail-title" class="chore-detail-title"></h2>
+
+          <div class="voice-bubble" onclick="speakCurrentStep()">
+            <span class="speaker">🔊</span>
+            <p id="step-text">Cargando...</p>
+          </div>
+
+          <div class="steps-container" id="steps-container"></div>
+          <div class="mini-game"       id="mini-game"></div>
+
+          <button class="big-btn complete-btn" id="complete-btn" onclick="completeChore()" style="display:none">
+            🎉 ¡Lo hice! ¡Muy bien!
+          </button>
+        </div>
+      </div>
+
+      <!-- Personaje guía lateral en quehacer -->
+      <div class="guide-panel" id="guide-panel-chore">
+        <div class="gp-bubble hidden" id="gp-bubble-chore"></div>
+        <div class="gp-body" id="gp-body-chore" onclick="guideSpeakChore()">
+          <div class="gp-emoji" id="gp-emoji-chore">⚡</div>
+          <div class="gp-name"  id="gp-name-chore">Pikachu</div>
+          <div class="gp-hint">👆 ¡Tócame!</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ===== PANTALLA DE CELEBRACIÓN ===== -->
+  <div id="celebration-screen" class="screen">
+    <div class="celebration-content">
+      <div class="confetti-container" id="confetti-container"></div>
+      <div class="celeb-guide-big" id="celeb-guide-big">⚡</div>
+      <div class="trophy">🏆</div>
+      <h1 class="celebration-title">¡Súper Bien!</h1>
+      <p class="celebration-msg" id="celebration-msg">¡Eres un campeón!</p>
+      <div class="earned-stars" id="earned-stars"></div>
+      <div class="score-result">
+        <h3>Tu puntuación:</h3>
+        <div class="score-number" id="score-result-number">10/10</div>
+        <div class="score-sub"    id="score-result-sub">¡Perfecto!</div>
+        <div class="score-stars-row" id="score-stars-row"></div>
+      </div>
+      <button class="big-btn" onclick="backToMain()">¡Seguir jugando! 🌟</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
